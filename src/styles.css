@@ -124,7 +124,7 @@ input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--primary)
 .row:hover { background: #f8f9fd; }
 .row.is-selected { background: var(--primary-soft); }
 .row-title { flex: 1; min-width: 0; font-weight: 500; overflow-wrap: anywhere; }
-.is-done > .row-title, .is-done .subtask-title, .card.is-done .row-title { color: var(--ink-3); text-decoration: line-through; }
+.is-done > .row-title, .card.is-done .row-title { color: var(--ink-3); text-decoration: line-through; }
 .row-meta { display: flex; align-items: center; gap: 10px; flex: none; }
 .caret, .caret-space { width: 22px; height: 22px; flex: none; }
 .caret { display: grid; place-items: center; color: var(--ink-3); border-radius: 5px; transition: transform 0.15s; }
@@ -234,8 +234,11 @@ input[type="checkbox"] { width: 17px; height: 17px; accent-color: var(--primary)
 .detail-section .count { color: var(--ink-3); font-weight: 500; font-size: 13px; }
 .subtasks { display: flex; flex-direction: column; }
 .subtask { display: flex; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); }
-.subtask-title { flex: 1; font-weight: 500; }
-.subtask-title:hover { color: var(--primary-dark); }
+.subtask-input { flex: 1; min-width: 0; font: 500 15px/1.4 var(--body); border: 1px solid transparent; border-radius: 6px; padding: 4px 6px; background: transparent; color: var(--ink); }
+.subtask-input:hover { border-color: var(--line); }
+.subtask-input:focus { border-color: var(--primary); background: #fff; outline: none; }
+.is-done .subtask-input { color: var(--ink-3); text-decoration: line-through; }
+.subtask-open { width: 28px; height: 28px; flex: none; color: var(--ink-3); }
 .notes { display: flex; flex-direction: column; gap: 8px; }
 .note { background: #fff8e1; border-left: 3px solid #e2a100; border-radius: 6px; padding: 10px 12px; }
 .note p { white-space: pre-wrap; overflow-wrap: anywhere; }

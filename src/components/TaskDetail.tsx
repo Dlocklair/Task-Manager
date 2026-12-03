@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { ArrowLeft, CornerLeftUp, Trash2, X } from "lucide-react";
+import { ArrowLeft, ChevronRight, CornerLeftUp, Trash2, X } from "lucide-react";
 import { useStore } from "../lib/store";
 import type { Note, Priority, Task } from "../lib/types";
 import { PRIORITIES, STATUSES, step, tint, uid } from "../lib/util";
@@ -120,7 +120,10 @@ export function TaskDetail({ task }: { task: Task }) {
             {kids.map((k) => (
               <div key={k.id} className={"subtask" + (k.status === "done" ? " is-done" : "")}>
                 <Check done={k.status === "done"} label={k.title} onToggle={() => s.updateTask(k.id, { status: k.status === "done" ? "todo" : "done" })} />
-                <button className="subtask-title" onClick={() => s.openTask(k.id)}>{k.title}</button>
+                <SubtaskTitle key={k.id + k.title} subtask={k} />
+                <button className="icon-btn subtask-open" aria-label={`Open subtask ${k.title}`} title="Open subtask" onClick={() => s.openTask(k.id)}>
+                  <ChevronRight size={16} />
+                </button>
                 <DueBadge task={k} />
               </div>
             ))}
@@ -131,6 +134,31 @@ export function TaskDetail({ task }: { task: Task }) {
         <Notes taskId={task.id} />
       </div>
     </aside>
+  );
+}
+
+// An editable subtask name: select it, type, then press Enter or click away to save.
+// Escape restores the saved name. Blank names are not saved.
+function SubtaskTitle({ subtask }: { subtask: Task }) {
+  const s = useStore();
+  return (
+    <input
+      className="subtask-input"
+      defaultValue={subtask.title}
+      aria-label="Subtask name"
+      onKeyDown={(e) => {
+        if (e.key === "Enter") e.currentTarget.blur();
+        if (e.key === "Escape") {
+          e.currentTarget.value = subtask.title;
+          e.currentTarget.blur();
+        }
+      }}
+      onBlur={(e) => {
+        const v = e.target.value.trim();
+        if (v && v !== subtask.title) s.updateTask(subtask.id, { title: v });
+        else e.target.value = subtask.title;
+      }}
+    />
   );
 }
 
