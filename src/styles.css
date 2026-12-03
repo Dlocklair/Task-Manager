@@ -1088,3 +1088,8 @@ input, select, textarea, .picker-trigger, .search, .search-box, .chip-btn, .pers
 /* Sidebar text a step brighter */
 .side { color: #dde2ef; }
 .side-cat { color: #d3d9e8; }
+
+/* Subtask names are editable in place (see SubtaskName in Subtasks.tsx). */
+.subtask-input { border: 1px solid transparent; border-radius: 6px; padding: 3px 6px; background: transparent; color: var(--ink); font: inherit; min-width: 0; }
+.subtask-input:hover { border-color: var(--line); }
+.subtask-input:focus { border-color: var(--primary); background: #fff; outline: none; }

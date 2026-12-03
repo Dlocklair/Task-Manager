@@ -55,7 +55,7 @@ function SubtaskItem({ task, scope, index }: { task: Task; scope: ReorderScope; 
           <GripVertical size={16} />
         </span>
         <Check done={done} label={task.title} onToggle={() => s.updateTask(task.id, { status: done ? "todo" : "done" })} />
-        <button className="subtask-title" aria-expanded={open} onClick={() => setOpen(!open)}>{task.title}</button>
+        <SubtaskName key={task.id + task.title} task={task} />
         <span className="subtask-meta">
           <PriorityFlag priority={task.priority} />
           <DueBadge task={task} />
@@ -109,5 +109,32 @@ function SubtaskItem({ task, scope, index }: { task: Task; scope: ReorderScope; 
         />
       )}
     </div>
+  );
+}
+
+/**
+ * The subtask's name, editable in place: select it, type, then press Enter or click away to save.
+ * Escape restores the saved name, and a blank name is not saved. The arrow still opens the details.
+ */
+function SubtaskName({ task }: { task: Task }) {
+  const s = useStore();
+  return (
+    <input
+      className="subtask-title subtask-input"
+      defaultValue={task.title}
+      aria-label="Subtask name"
+      onKeyDown={(e) => {
+        if (e.key === "Enter") e.currentTarget.blur();
+        if (e.key === "Escape") {
+          e.currentTarget.value = task.title;
+          e.currentTarget.blur();
+        }
+      }}
+      onBlur={(e) => {
+        const v = e.target.value.trim();
+        if (v && v !== task.title) s.updateTask(task.id, { title: v });
+        else e.target.value = task.title;
+      }}
+    />
   );
 }
